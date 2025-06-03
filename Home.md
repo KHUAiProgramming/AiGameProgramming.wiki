@@ -1,6 +1,7 @@
 > 2025.06.03 구조 변경으로 인한 예제 코드파일 수정
 
 ## Overview
+- 현재 예제 코드는 `behavior-tree-example-1` 브랜치 `Scripts/AttackerAI/`에 있습니다.
 - 적용할 대상 (e.g. 공격형 agent)에 컴포넌트로 스크립트
 - 적용할 대상의 Update 함수에서 시작(매 프레임)되어서 루트 노드 부터 DFS 형태로 순회
 - Node 클래스 (abstract)
@@ -109,7 +110,7 @@ public class AttackerAI : BehaviorTree.BehaviorTree
         moveSequence.AddChild(new IsTargetTooFarNode(this, blackboard, followDistance)); // 이동 관련 시퀀스에 `거리가 먼가?` 컨디션 노드 추가
         moveSequence.AddChild(new MoveToTargetNode(this, blackboard, moveSpeed, followDistance * 0.8f)); // 이동 관련 시퀀스에 타겟으로 이동하는 액션 노드 추가
 
-		// 노드가 실행되는 순서는 자식으로 추가된 순서대로. 여기서는 attackSequence -> moveSequence
+	// 노드가 실행되는 순서는 자식으로 추가된 순서대로. 여기서는 attackSequence -> moveSequence
         rootSelector.AddChild(attackSequence); // 루트 셀렉터에 등록
         rootSelector.AddChild(moveSequence);
 
