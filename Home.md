@@ -7,22 +7,22 @@
 - Node 클래스 (abstract)
 - CompositeNode (abstract, Node 상속)
 	- 구현
-		- SelectorNode
-		- SequenceNode
+		- Selector
+		- Sequence
 - DecoratorNode (abstract, Node 상속)
 	- 구현
-		-  RepeaterNode - 반복
-		-  InverterNode - 실패 성공 바꾸기
-		-  RetryNode - 실패해도 재시도
-		-  ForceSuccessNode - 강제로 성공으로 처리
-		-  ForceFailureNode - 강제로 실패로 처리
-		-  TimeoutNode - 타임아웃
-		-  DelayNode - 딜레이
-		-  UntilSuccessNode - 성공할 때 까지
-		-  UntilFailureNode - 실패할 때 까지
-- LeafNode (abstract, Node 상속)
-- ActionNode (abstract, LeafNode 상속)
-- ConditionNode (abstract, LeafNode 상속)
+		-  Repeat - 반복
+		-  Inverter - 실패 성공 바꾸기
+		-  Retry - 실패해도 재시도
+		-  ForceSuccess - 강제로 성공으로 처리
+		-  ForceFailure - 강제로 실패로 처리
+		-  Timeout - 타임아웃
+		-  Delay - 딜레이
+		-  UntilSuccess - 성공할 때 까지
+		-  UntilFailure - 실패할 때 까지
+- Leaf (abstract, Node 상속)
+- Action (abstract, LeafNode 상속)
+- Condition (abstract, LeafNode 상속)
 
 ### 대략의 실행 흐름
 1. 루트 Evaluate
